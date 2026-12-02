@@ -1,0 +1,41 @@
+# Caddyfile snippet for BattyBirdNET-Pi (/etc/caddy/Caddyfile)
+# Allows unauthenticated LAN access to /avian/api/* while preserving auth on external/public interfaces
+
+# Match direct LAN requests to /avian/api/*
+@directAdminApi {
+    path /avian/api/*
+    remote_ip private_ranges
+    header_regexp localAdminApiHost Host (?i)^(localhost|[a-z0-9][a-z0-9.-]*[.]local|10[.][0-9]{1,3}[.][0-9]{1,3}[.][0-9]{1,3}|127[.][0-9]{1,3}[.][0-9]{1,3}[.][0-9]{1,3}|192[.]168[.][0-9]{1,3}[.][0-9]{1,3}|172[.](1[6-9]|2[0-9]|3[01])[.][0-9]{1,3}[.][0-9]{1,3}|169[.]254[.][0-9]{1,3}[.][0-9]{1,3}|[[]::1[]]|[[]f[cd][0-9a-f:]*[]]|[[]fe[89ab][0-9a-f:]*[]])(:[0-9]{1,5})?$
+    not header Forwarded *
+    not header X-Forwarded-For *
+    not header X-Forwarded-Host *
+    not header X-Forwarded-Proto *
+    not header X-Forwarded-Port *
+    not header X-Forwarded-Server *
+    not header X-Forwarded-Scheme *
+    not header X-Forwarded-Prefix *
+    not header X-Real-Ip *
+    not header Cf-Connecting-Ip *
+    not header Cf-Connecting-IPv6 *
+    not header Cf-Pseudo-IPv4 *
+    not header Cf-Ray *
+    not header Cf-Visitor *
+}
+
+# Unauthenticated FastCGI for direct private LAN peers
+handle @directAdminApi {
+    php_fastcgi unix//run/php/php8.4-fpm.sock {
+        try_files {path} {path}/index.html {path}/index.php =404
+        env AVIAN_DIRECT_LOCAL 1
+        env AVIAN_FORCE_AUTH 0
+    }
+}
+
+# Require HTTP Basic Auth for external / proxied requests
+handle /avian/api/* {
+    php_fastcgi unix//run/php/php8.4-fpm.sock {
+        try_files {path} {path}/index.html {path}/index.php =404
+        env AVIAN_DIRECT_LOCAL 0
+        env AVIAN_FORCE_AUTH 1
+    }
+}

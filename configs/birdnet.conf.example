@@ -1,0 +1,68 @@
+# BattyBirdNET-Pi Station Configuration (/etc/birdnet/birdnet.conf or /home/birder/BirdNET-Pi/birdnet.conf)
+
+SITE_NAME="battybird"
+LATITUDE=28.0406
+LONGITUDE=-82.3951
+CADDY_PWD="birdnet"
+ICE_PWD="birdnetpi"
+BIRDNETPI_URL=""
+RTSP_STREAM=""
+
+# Audio Recording & Storage
+RECS_DIR=/home/birder/BirdSongs
+REC_CARD="default"                     # Or "hw:BatMic,0" when using udev binding
+PROCESSED=/home/birder/BirdSongs/Processed
+EXTRACTED=/home/birder/BirdSongs/Extracted
+FULL_DISK="purge"
+RECORDING_LENGTH=15
+EXTRACTION_LENGTH=1.125
+AUDIOFMT="wav"
+CHANNELS=1
+
+# Ultrasonic Bat Detection Parameters
+SAMPLING_RATE=256000                   # 256 kHz ultrasonic audio sampling
+BAT_SAMPLING_RATE=256000
+BIRD_SAMPLING_RATE=48000
+SPEC_SAMPLE_RATE=256000
+OVERLAP=0.0
+CONFIDENCE=0.8
+SENSITIVITY=1
+BAT_HIGHPASS_FREQ=10000                # Highpass filter at 10 kHz to filter low rumble
+
+# Machine Learning Classifier
+MODEL="BirdNET_6K_GLOBAL_MODEL"
+BAT_CLASSIFIER="USA-EAST"              # USA-EAST 256 kHz bat model
+LAST_CLASSIFIER="USA-EAST"
+BIRD_CLASSIFIER="BIRDS"
+SWITCH_TO_BIRD=false
+BAT_TIMER=false
+BAT_SUNTIMER=false
+BAT_DUSK="18:00"
+BAT_DAWN="06:00"
+
+# Frequency Shifting (Time Expansion for Audible Playback)
+FREQSHIFT_TOOL="sox"
+SOX_SPEED=0.1                          # 0.1x speed (pitch expansion into human hearing)
+FREQSHIFT_HI=40000
+FREQSHIFT_LO=4000
+FREQSHIFT_RECONNECT_DELAY=4000
+FREQSHIFT_PITCH=-1500
+ACTIVATE_FREQSHIFT_IN_LIVESTREAM=false
+
+# Noise Reduction
+NOISERED=false
+NOISE_PROF="BattyBirdNET-Analyzer/checkpoints/bats/mic-noise/audiomoth_v12.prof"
+NOISE_PROF_FACTOR=0.22
+INPUT_NOISERED=false
+
+# Apprise Notifications & Integrations
+APPRISE_NOTIFICATION_TITLE="New BattyBirdNET Detection"
+APPRISE_NOTIFICATION_BODY="A $comname ($sciname) was just detected with a confidence of $confidence"
+APPRISE_NOTIFY_EACH_DETECTION=0
+APPRISE_NOTIFY_NEW_SPECIES=0
+APPRISE_WEEKLY_REPORT=1
+APPRISE_NOTIFY_NEW_SPECIES_EACH_DAY=0
+APPRISE_MINIMUM_SECONDS_BETWEEN_NOTIFICATIONS_PER_SPECIES=0
+
+DATABASE_LANG="en"
+IDFILE=/home/birder/BirdNET-Pi/IdentifiedSoFar.txt

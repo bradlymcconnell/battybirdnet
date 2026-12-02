@@ -1,0 +1,44 @@
+# BirdFrame Configuration (~/.birdframe/config.toml on birdframe)
+# Manages multi-station switching, dusk-to-dawn nocturnal queries, and tri-mode styles
+
+# Active Station Selection:
+# "Automatic (Day/Night)" - Automatically switches at 08:30 (Birds) and 17:00 (Bats)
+# "birdnetpi (Birds)"    - Statically queries BirdNET-Pi 1 (birdnetpi.local)
+# "battybird (Bats)"      - Statically queries BattyBirdNET-Pi (battybird.local)
+active_node = "Automatic (Day/Night)"
+
+# Base URLs
+base_url = "http://battybird.local"
+bird_url = "http://birdnetpi.local"
+bat_url = "http://battybird.local"
+
+# Day / Night Automatic Switching Thresholds
+auto_day_start = "08:30"               # Switch to Birds at 8:30 AM
+auto_night_start = "17:00"             # Switch to Bats at 5:00 PM (17:00)
+
+# Station-Specific Style Memory
+# Birds: "sketch", "cartoon", "vintage"
+bird_style = "sketch"
+# Bats: "cartoon", "vintage", "sketch"
+bat_style = "cartoon"
+
+# Active Art Style Override (or synced via Home Assistant)
+art_style = "bats:cartoon"
+
+# Query Windows
+# "today"        - Midnight to now (Standard BirdNET-Pi)
+# "dusk-to-dawn" - Fixed 17:00 anchor to now (BattyBirdNET-Pi)
+hours = "dusk-to-dawn"
+dusk_hour = 17
+
+# Display Headers & Metadata
+shoot_title = "Gothic Visitors"
+shoot_subtitle = "Dusk to Dawn"
+shoot_headline_px = 42
+cache = "~/.birdframe/cache"
+
+# Hardware Parameters (Inky Impression 13.3")
+width = 1200
+height = 1600
+orientation = "portrait"
+saturation = 0.5

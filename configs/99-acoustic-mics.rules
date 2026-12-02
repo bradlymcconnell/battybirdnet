@@ -1,0 +1,9 @@
+# Persistent udev rules for dual acoustic monitoring stations
+# Place in /etc/udev/rules.d/99-acoustic-mics.rules on the monitoring station
+
+# 1. Audible Bird Microphone (48 kHz USB microphone)
+# SUBSYSTEM=="sound", ATTRS{idVendor}=="XXXX", ATTRS{idProduct}=="YYYY", ATTR{id}="BirdMic"
+
+# 2. Ultrasonic AudioMoth USB Microphone (384 kHz capable)
+# LabMaker AudioMoth USB Microphone (ID 16d0:06f3 MCS 384kHz AudioMoth USB Microphone)
+SUBSYSTEM=="sound", ATTRS{idVendor}=="16d0", ATTRS{idProduct}=="06f3", ATTR{id}="BatMic"
